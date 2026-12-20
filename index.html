@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="id" data-build="preview">
+<head>
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+ <meta name="theme-color" content="#09080a">
+ <title>Larik — Lirik Dua Layar</title>
+ <link rel="icon" href="logo.svg">
+ <link rel="preload" href="Display.ttf" as="font" crossorigin>
+ <link href="app.css?v=6" rel="stylesheet">
+ <script defer src="lyrics.js?v=6"></script>
+ <script defer src="effects.js?v=6"></script>
+ <script defer src="app.js?v=6"></script>
+</head>
+<body>
+<svg id="icons" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+ <symbol id="i-monitor" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M7 21h10M12 17v4"/></symbol>
+ <symbol id="i-dual" viewBox="0 0 24 24"><rect x="2" y="3" width="15" height="12" rx="2"/><path d="M5 19h3m-1-4v4"/><rect x="11" y="10" width="11" height="10" rx="1.4" fill="var(--fill,#0f0f10)"/><path d="M10 21h13"/></symbol>
+ <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M9 9a3 3 0 1 1 4.3 2.8c-1 .5-1.3.9-1.3 2M12 17h.01"/></symbol>
+ <symbol id="i-play" viewBox="0 0 24 24"><path d="M6 4.7q0-2.2 2.1-1L20 10.8q1.9 1.2 0 2.4L8.1 20.3q-2.1 1.2-2.1-1Z" fill="currentColor" stroke="none"/></symbol>
+ <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="5" stroke-linecap="round"/></symbol>
+ <symbol id="i-next" viewBox="0 0 24 24"><path d="M5 5l10 7L5 19zM18 5v14" stroke-width="2.5" fill="currentColor"/></symbol>
+ <symbol id="i-prev" viewBox="0 0 24 24"><path d="M19 5L9 12l10 7zM6 5v14" stroke-width="2.5" fill="currentColor"/></symbol>
+ <symbol id="i-full" viewBox="0 0 24 24"><path d="M4 10V4h6m4 0h6v6M4 14v6h6m4 0h6v-6"/></symbol>
+ <symbol id="i-fold" viewBox="0 0 24 24"><path d="M10 4v6H4m16 0h-6V4M4 14h6v6m4 0v-6h6"/></symbol>
+ <symbol id="i-magic" viewBox="0 0 24 24"><path d="M10 3c.8 6 2.4 8.4 8 9-5.6.8-7.2 3-8 9-.8-6-2.5-8.2-8-9C7.5 11.4 9.2 9 10 3zM19 2v6m-3-3h6M19 16v4m-2-2h4"/></symbol>
+ <symbol id="i-grid" viewBox="0 0 24 24"><path d="M3 5h7m4 0h7M3 12h3m4 0h7m4 0h.1M3 19h7m4 0h7" stroke-width="2.8"/></symbol>
+ <symbol id="i-type" viewBox="0 0 24 24"><path d="M3 8V5h13v3m-6.5-3v14M6 19h7m3-6v-2h6v2m-3-2v8m-2 0h4"/></symbol>
+ <symbol id="i-tunnel" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><rect x="6" y="8" width="12" height="8" rx="1.5"/><path d="M10 12h4"/></symbol>
+ <symbol id="i-news" viewBox="0 0 24 24"><rect x="3" y="3.5" width="18" height="17" rx="2"/><path d="M7 8h10M7 12h4m3 0h3M7 16h4m3 0h3"/></symbol>
+ <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3M9 22h6"/></symbol>
+ <symbol id="i-lyrics" viewBox="0 0 24 24"><path d="M3 5h12M3 10h8M3 15h5M17 16V6l5-1"/><ellipse cx="14" cy="17" rx="3" ry="2.5"/></symbol>
+ <symbol id="i-volume" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM16 9a4.5 4.5 0 0 1 0 6M19 6a8.5 8.5 0 0 1 0 12"/></symbol>
+ <symbol id="i-mute" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM17 10l5 5m0-5l-5 5"/></symbol>
+ <symbol id="i-repeat" viewBox="0 0 24 24"><path d="M3 10V9a4 4 0 0 1 4-4h13l-3-3M21 14v1a4 4 0 0 1-4 4H4l3 3M20 5l-3 3M4 19l3-3"/></symbol>
+ <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+ <symbol id="i-download" viewBox="0 0 24 24"><path d="M3 14v5a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-5M12 3v12M7 10l5 5 5-5"/></symbol>
+ <symbol id="i-orbit" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7.5"/><ellipse cx="12" cy="12" rx="11.5" ry="3.6" transform="rotate(-34 12 12)"/><circle cx="20.1" cy="5" r="1.7" fill="currentColor" stroke="none"/></symbol>
+ <symbol id="i-time" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+</svg>
+<header>
+ <div class="brand"><img src="logo.svg" alt="">Larik</div>
+ <div class="actions">
+  <button id="help" class="icon" title="Panduan penggunaan" aria-label="Panduan" data-i="help"></button>
+  <button id="source" class="btn ghost" data-i="download">Cara pakai</button>
+  <button id="dual" class="btn primary" data-i="dual">Dua layar</button>
+ </div>
+</header>
+<main>
+ <div class="stage">
+  <div id="desk">
+    <div id="photo"></div>
+    <canvas id="wide" aria-label="Lirik di monitor"></canvas>
+    <canvas id="mini" aria-label="Lirik di layar bawah"></canvas>
+  </div>
+ </div>
+ <div class="modes" role="group" aria-label="Gaya lirik">
+  <button data-fx="0" data-i="magic" aria-pressed="true">Otomatis</button>
+  <button data-fx="1" data-i="grid">Pola</button>
+  <button data-fx="2" data-i="type">Huruf</button>
+  <button data-fx="3" data-i="tunnel">Gema</button>
+  <button data-fx="4" data-i="news">Koran</button>
+  <button data-fx="5" data-i="mic">Karaoke</button>
+  <button data-fx="6" data-i="orbit">Orbit</button>
+ </div>
+</main>
+<footer>
+ <div class="playing"><img src="cover.png" alt=""><div><strong id="title">Wanted</strong><span id="artist">Larik · Demo instrumental</span></div></div>
+ <div class="transport">
+   <div id="controls">
+    <button id="repeat" class="icon" data-i="repeat" title="Ulangi demo" aria-label="Ulangi demo" aria-pressed="true"></button>
+    <button id="prev" class="icon" data-i="prev" title="Baris sebelumnya" aria-label="Baris sebelumnya"></button>
+    <button id="play" class="icon" data-i="play" aria-label="Putar demo" title="Putar demo"></button>
+    <button id="next" class="icon" data-i="next" title="Baris berikutnya" aria-label="Baris berikutnya"></button>
+    <button id="list" class="icon" data-i="lyrics" title="Daftar lirik" aria-label="Daftar lirik"></button>
+   </div>
+   <div id="liveControls" hidden>
+     <button id="minus" class="step" title="Lirik terlalu cepat? Mundurkan 50 ms" aria-label="Mundurkan lirik 50 ms">−</button>
+     <button id="reset" title="Atur ulang waktu lirik" data-i="time">0 ms</button>
+     <button id="plus" class="step" title="Lirik terlambat? Majukan 50 ms" aria-label="Majukan lirik 50 ms">+</button>
+   </div>
+   <div class="seek"><time id="pos">00:00</time><input type="range" aria-label="Posisi lagu" id="seek" min="0" max="43.2" value="0" step=".01"><time id="duration">00:43</time></div>
+ </div>
+ <div class="tools">
+   <div id="vol"><button class="icon" data-i="volume" id="mute" aria-label="Bisukan demo" title="Bisukan demo"></button><input type="range" aria-label="Volume demo" id="volume" min="0" max="1" step=".01" value=".65"></div>
+   <button class="icon" data-i="full" id="screen" title="Layar penuh" aria-label="Layar penuh"></button>
+ </div>
+</footer>
+<div id="projection" hidden>
+ <canvas id="large"></canvas>
+ <div id="float"><span id="role">Monitor</span><button class="icon" id="expand" title="Layar penuh" aria-label="Layar penuh" data-i="full"></button><button class="icon" id="back" title="Kembali" aria-label="Kembali" data-i="close"></button></div>
+</div>
+<div id="toast" hidden role="status"></div>
+<dialog id="guide">
+ <div class="heading"><h1 id="guideTitle">Dari komputer ke HP</h1><button class="icon close" data-i="close" aria-label="Tutup"></button></div>
+ <p id="desc">Ini demo interaktif. Untuk mengikuti Spotify Desktop, jalankan Larik di Mac atau PC Windows yang memutar musik.</p>
+ <ol id="howto">
+ <li id="install">Ekstrak seluruh folder proyek. Dengan Python 3 terpasang, buka <b>Mulai.command</b> di Mac atau <b>Mulai-Windows.cmd</b> di Windows.</li>
+ <li>Pilih <b>1</b> untuk monitor berkabel atau <b>2</b> untuk HP dan tablet di Wi-Fi pribadi yang sama.</li>
+ <li>Putar Spotify di komputer. Buka <b>Atur lirik</b> dan centang <b>Cari otomatis saat lagu berganti</b>. Kamu juga bisa membuka file LRC.</li>
+ <li>Tekan <b>Dua layar</b>. Untuk HP, masukkan alamat lokal di browser HP dan ikuti petunjuk PIN. Untuk monitor, gunakan mode layar diperluas.</li>
+ </ol>
+ <p>Tekan <b>6</b> untuk Orbit, <b>4</b> untuk Koran atau <b>0</b> untuk ganti gaya otomatis. Tekan <b>F</b> untuk layar penuh dan <b>Esc</b> untuk kembali.</p>
+ <p class="note">Suara tetap di komputer. Jika lirik terlambat, tekan + untuk memajukan 50 ms. Jika terlalu cepat, tekan −.</p>
+ <a class="btn primary stretch" id="download" href="README.md" target="_blank" rel="noopener noreferrer" data-i="help">Baca panduan</a>
+ <button class="btn ghost stretch" id="switch" hidden>Putar demo</button>
+</dialog>
+<dialog id="devices">
+ <div class="heading"><h1>Layar kedua</h1><button class="icon close" data-i="close" aria-label="Tutup"></button></div>
+ <section id="wifi">
+  <p>Buka alamat ini di browser HP atau tablet yang tersambung ke Wi-Fi pribadi yang sama.</p>
+  <div id="lan"><div id="addresses"></div><div id="pinRow">PIN <strong id="code"></strong></div></div>
+  <p id="connection" role="status"></p>
+  <fieldset><legend>Letak layar kedua</legend>
+   <div class="positions">
+    <button id="below" aria-pressed="true"><span class="stack below" aria-hidden="true"></span>Di bawah</button>
+    <button id="above" aria-pressed="false"><span class="stack above" aria-hidden="true"></span>Di atas</button>
+   </div>
+  </fieldset>
+  <p class="note" id="direction"></p>
+  <button id="showHost" class="btn primary stretch" data-i="full">Tampilkan di komputer</button>
+ </section>
+ <section id="noWifi" hidden>
+  <p id="wifiInfo">Untuk memakai HP atau tablet, jalankan ulang Larik di komputer dan pilih <b>2</b>. PIN dan alamat akan muncul di sini.</p>
+ </section>
+ <button class="btn ghost stretch" id="wired" data-i="monitor">Buka jendela monitor</button>
+ <p class="note">Untuk monitor berkabel, gunakan layar diperluas dan geser jendela baru ke monitor.</p>
+</dialog>
+<dialog id="lyricsDlg">
+ <div class="heading"><h1>Atur lirik</h1><button class="icon close" data-i="close" aria-label="Tutup"></button></div>
+ <h2 id="trackName"></h2>
+ <label class="check"><input type="checkbox" id="auto"> Cari otomatis saat lagu berganti</label>
+ <p class="note">Berlaku juga saat Shuffle aktif. Larik mengirim judul dan artis ke LRCLIB untuk mencari lirik. Jika tidak cocok, pilih versi lain atau buka file LRC.</p>
+ <div class="row"><input id="query" placeholder="Judul dan artis" aria-label="Judul dan artis"><button class="btn ghost" id="find">Cari</button></div>
+ <div id="results" aria-live="polite"></div>
+ <div class="line"><b>Lirik dengan penanda waktu</b><label class="btn ghost small" for="lrc">Buka LRC</label><input type="file" id="lrc" accept=".lrc,.txt" class="sr"></div>
+ <textarea id="typed" aria-label="Lirik dan penanda waktu" placeholder="[00:05.00] Baris pertama&#10;[00:09.50] Baris kedua" maxlength="65000"></textarea>
+ <p id="feedback" class="note"></p>
+ <button class="btn primary stretch" id="saveLyrics">Terapkan lirik</button>
+</dialog>
+<dialog id="linesDlg">
+ <div class="heading"><h1>Lirik demo</h1><button class="icon close" data-i="close" aria-label="Tutup"></button></div>
+ <div id="lines"></div>
+</dialog>
+<dialog id="pair">
+ <div class="brand"><img src="logo.svg" alt="">Larik</div>
+ <h1>Hubungkan layar</h1><p>Masukkan PIN enam angka dari menu Dua layar di komputer kamu.</p>
+ <form id="pairForm"><input id="pin" autocomplete="off" pattern="[0-9]{6}" maxlength="6" required inputmode="numeric" placeholder="000000" aria-label="PIN dari komputer"><p id="pairErr" role="status"></p><button class="btn primary stretch">Hubungkan</button></form>
+</dialog>
+<audio id="audio" preload="none"></audio>
+</body></html>

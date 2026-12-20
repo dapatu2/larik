@@ -1,0 +1,11 @@
+__pycache__/
+.venv/
+*.py[cod]
+.DS_Store
+Thumbs.db
+.env
+.env.*
+*.zip
+*.log
+*.lrc
+!contoh.lrc
