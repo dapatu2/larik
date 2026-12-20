@@ -1,6 +1,12 @@
 # Larik
 
-Larik menampilkan lirik bergerak di dua layar. Putar Spotify Desktop di Mac atau PC Windows. Letakkan HP mendatar di bawah komputer untuk melihat kata meluncur dari satu layar ke layar lain. Kamu juga bisa memakai tablet atau monitor kedua.
+**Visualisator lirik Spotify untuk dua layar.** Spotify Desktop memutar audio di Mac atau Windows; HP, tablet, atau monitor kedua menampilkan bagian lain dari animasi yang sama.
+
+- **Coba tanpa Spotify:** [unduh repo](https://github.com/dapatu2/larik/archive/refs/heads/main.zip), ekstrak, lalu buka `index.html` untuk demo instrumental.
+- **Pakai Spotify Desktop:** buka [peluncur macOS](Mulai.command) atau [peluncur Windows](Mulai-Windows.cmd) dari folder hasil ekstrak. Pilih mode dua layar jika memakai HP atau tablet.
+- **Gaya animasi:** Pola, Huruf, Gema, Koran, Karaoke, dan Orbit. Pencarian lirik otomatis mendukung pergantian lagu saat Shuffle aktif jika kecocokan ditemukan.
+
+[Buka panduan mulai](#mulai-dalam-lima-langkah) · [Atur sinkronisasi lirik](#memilih-lirik-dan-mengatur-waktu) · [Pengujian](#pengujian)
 
 ## Mulai dalam lima langkah
 
