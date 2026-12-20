@@ -1,17 +1,26 @@
 # Larik
 
-**Visualisator lirik Spotify untuk dua layar.** Spotify Desktop memutar audio di Mac atau Windows; HP, tablet, atau monitor kedua menampilkan bagian lain dari animasi yang sama.
+Satu lagu, dua layar. Putar Spotify Desktop di Mac atau Windows dan lihat kata-kata meluncur dari layar komputer ke HP, tablet, atau monitor kedua.
 
-- **Coba tanpa Spotify:** [unduh repo](https://github.com/dapatu2/larik/archive/refs/heads/main.zip), ekstrak, lalu buka `index.html` untuk demo instrumental.
-- **Pakai Spotify Desktop:** buka [peluncur macOS](Mulai.command) atau [peluncur Windows](Mulai-Windows.cmd) dari folder hasil ekstrak. Pilih mode dua layar jika memakai HP atau tablet.
-- **Gaya animasi:** Pola, Huruf, Gema, Koran, Karaoke, dan Orbit. Pencarian lirik otomatis mendukung pergantian lagu saat Shuffle aktif jika kecocokan ditemukan.
+[**Unduh Larik**](https://github.com/dapatu2/larik/archive/refs/heads/main.zip) · [Mulai](#mulai-dalam-lima-langkah) · [Perangkat](#perangkat) · [Sinkronisasi](#memilih-lirik-dan-mengatur-waktu) · [Bantuan](#jika-ada-kendala)
 
-[Buka panduan mulai](#mulai-dalam-lima-langkah) · [Atur sinkronisasi lirik](#memilih-lirik-dan-mengatur-waktu) · [Pengujian](#pengujian)
+![Demo Orbit di Larik. Kata-kata bergerak dari monitor atas ke layar laptop mengikuti lirik.](docs/orbit.webp)
+
+**Coba dulu tanpa Spotify.** Ekstrak ZIP, buka `index.html`, pilih **Orbit** dan tekan tombol putar. Kamu bisa mencoba enam gaya animasi dengan musik demo yang sudah disertakan.
+
+**Untuk lagu dari Spotify**, jalankan Larik di komputer yang memutar musik. Pilih mode sesuai letak layar kedua.
+
+| Perangkat | Peluncur atau pilihan |
+| --- | --- |
+| Mac | Buka [Mulai.command](Mulai.command) dari folder hasil ekstrak |
+| Windows | Buka [Mulai-Windows.cmd](Mulai-Windows.cmd) dari folder hasil ekstrak |
+| Komputer saja atau monitor berkabel | Pilih **1** saat Larik dimulai |
+| HP atau tablet di Wi-Fi yang sama | Pilih **2** lalu pakai PIN dari komputer |
 
 ## Mulai dalam lima langkah
 
-1. Di GitHub, pilih **Code → Download ZIP**. Ekstrak seluruh isinya ke satu folder.
-2. Pasang Python dan buka peluncur sesuai tabel di bawah. Pilih **2** untuk HP atau tablet. Pilih **1** untuk komputer saja atau monitor berkabel.
+1. [Unduh ZIP](https://github.com/dapatu2/larik/archive/refs/heads/main.zip), ekstrak seluruh isinya lalu [pasang Python untuk perangkatmu](#perangkat).
+2. Buka peluncur Mac atau Windows dan pilih mode **1** atau **2** sesuai tabel di atas.
 3. Putar lagu di aplikasi **Spotify Desktop** pada komputer yang sama. Di Larik, klik **Atur lirik** dan centang **Cari otomatis saat lagu berganti**. Shuffle bisa tetap aktif.
 4. Klik **Dua layar**. Sambungkan HP ke Wi-Fi pribadi yang sama. Ketik alamat lengkap yang ditampilkan Larik ke bilah alamat browser HP, termasuk `http://` dan nomor port. Masukkan PIN enam angka dari komputer.
 5. Pilih **Di bawah** jika HP berada di bawah komputer. Klik **Tampilkan di komputer**, lalu tekan **6** untuk mencoba Orbit. Putar HP mendatar, dekatkan kedua tepi layar dan sejajarkan titik tengahnya.
